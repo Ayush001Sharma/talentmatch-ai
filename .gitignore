@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Environment
+.env
+*.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+*.coveragerc
+
+# Uploads (runtime data — mount via Docker volume)
+uploads/
+
+# Alembic auto-generated (keep versions/)
+# alembic/versions/  <-- intentionally NOT ignored
+
+# HuggingFace model cache (large, downloaded automatically)
+.cache/huggingface/

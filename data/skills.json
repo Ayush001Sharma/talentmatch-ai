@@ -1,0 +1,115 @@
+{
+  "programming_languages": [
+    "python", "java", "javascript", "typescript", "go", "golang", "rust",
+    "c++", "c#", "ruby", "php", "swift", "kotlin", "scala", "r", "matlab",
+    "perl", "haskell", "elixir", "dart", "lua", "groovy", "fortran", "cobol",
+    "assembly", "bash", "shell scripting", "powershell", "vba", "objective-c"
+  ],
+  "web_frontend": [
+    "react", "angular", "vue.js", "vue", "svelte", "next.js", "nuxt.js",
+    "html", "html5", "css", "css3", "sass", "scss", "less", "tailwind css",
+    "bootstrap", "material ui", "chakra ui", "jquery", "webpack", "vite",
+    "redux", "mobx", "zustand", "graphql", "rest api", "websocket",
+    "responsive design", "web accessibility", "wcag"
+  ],
+  "web_backend": [
+    "fastapi", "django", "flask", "express.js", "nest.js", "spring boot",
+    "spring", "rails", "ruby on rails", "laravel", "asp.net", "node.js",
+    "gin", "fiber", "actix", "rocket", "phoenix", "sinatra", "strapi",
+    "fastify", "hapi.js", "grpc", "soap", "rest", "microservices",
+    "event-driven architecture", "cqrs", "domain-driven design", "ddd"
+  ],
+  "databases": [
+    "postgresql", "mysql", "sqlite", "oracle", "sql server", "mariadb",
+    "mongodb", "redis", "elasticsearch", "cassandra", "dynamodb", "neo4j",
+    "couchdb", "influxdb", "clickhouse", "snowflake", "bigquery",
+    "supabase", "firebase", "cockroachdb", "tidb", "sql", "nosql",
+    "database design", "data modeling", "query optimization", "indexing",
+    "replication", "sharding", "stored procedures", "triggers", "orm",
+    "sqlalchemy", "hibernate", "prisma", "sequelize", "typeorm"
+  ],
+  "cloud_platforms": [
+    "aws", "azure", "gcp", "google cloud", "amazon web services",
+    "microsoft azure", "ec2", "s3", "rds", "lambda", "cloudfront",
+    "ecs", "eks", "fargate", "sqs", "sns", "api gateway", "cloudwatch",
+    "azure functions", "azure devops", "azure blob storage", "cosmos db",
+    "google kubernetes engine", "cloud run", "cloud functions", "bigquery",
+    "firebase", "heroku", "digitalocean", "linode", "vercel", "netlify"
+  ],
+  "devops_infrastructure": [
+    "docker", "kubernetes", "terraform", "ansible", "puppet", "chef",
+    "jenkins", "github actions", "gitlab ci", "circleci", "travis ci",
+    "argocd", "helm", "istio", "nginx", "apache", "linux", "ubuntu",
+    "centos", "debian", "ci/cd", "infrastructure as code", "iac",
+    "monitoring", "prometheus", "grafana", "datadog", "new relic",
+    "elk stack", "logstash", "kibana", "splunk", "pagerduty"
+  ],
+  "ai_ml": [
+    "machine learning", "deep learning", "neural networks", "nlp",
+    "natural language processing", "computer vision", "reinforcement learning",
+    "supervised learning", "unsupervised learning", "transfer learning",
+    "tensorflow", "pytorch", "keras", "scikit-learn", "xgboost", "lightgbm",
+    "hugging face", "transformers", "bert", "gpt", "llm", "rag",
+    "sentence transformers", "spacy", "nltk", "opencv", "pillow",
+    "feature engineering", "model training", "hyperparameter tuning",
+    "mlops", "mlflow", "kubeflow", "sagemaker", "vertex ai",
+    "generative ai", "prompt engineering", "langchain", "vector databases",
+    "embeddings", "fine-tuning", "onnx", "triton inference server"
+  ],
+  "data_engineering": [
+    "pandas", "numpy", "spark", "apache spark", "kafka", "apache kafka",
+    "airflow", "apache airflow", "dbt", "flink", "hadoop", "hive",
+    "data pipelines", "etl", "elt", "data warehousing", "data lakehouse",
+    "delta lake", "apache iceberg", "databricks", "data quality",
+    "data governance", "data catalog", "great expectations"
+  ],
+  "data_visualization": [
+    "power bi", "tableau", "looker", "metabase", "grafana", "matplotlib",
+    "seaborn", "plotly", "d3.js", "bokeh", "streamlit", "dash"
+  ],
+  "security": [
+    "cybersecurity", "application security", "appsec", "penetration testing",
+    "ethical hacking", "oauth", "oauth2", "jwt", "ssl", "tls", "https",
+    "encryption", "cryptography", "sso", "saml", "iam", "zero trust",
+    "owasp", "sast", "dast", "vulnerability assessment", "soc 2", "iso 27001"
+  ],
+  "mobile": [
+    "ios", "android", "react native", "flutter", "xamarin", "ionic",
+    "swift ui", "jetpack compose", "kotlin multiplatform", "mobile development",
+    "app store", "google play", "push notifications", "deep linking"
+  ],
+  "architecture_patterns": [
+    "system design", "software architecture", "microservices", "monolith",
+    "serverless", "event-driven", "api design", "clean architecture",
+    "solid principles", "design patterns", "scalability", "high availability",
+    "load balancing", "caching", "message queues", "service mesh",
+    "api gateway", "blue-green deployment", "canary deployment"
+  ],
+  "version_control": [
+    "git", "github", "gitlab", "bitbucket", "svn", "mercurial",
+    "code review", "pull requests", "git flow", "trunk-based development"
+  ],
+  "testing": [
+    "unit testing", "integration testing", "end-to-end testing", "e2e testing",
+    "test-driven development", "tdd", "bdd", "behavior-driven development",
+    "pytest", "jest", "mocha", "cypress", "selenium", "playwright",
+    "junit", "testng", "mockito", "test automation", "performance testing",
+    "load testing", "jmeter", "k6", "locust", "code coverage"
+  ],
+  "project_management": [
+    "agile", "scrum", "kanban", "jira", "confluence", "notion", "trello",
+    "sprint planning", "backlog grooming", "retrospectives", "stand-ups",
+    "product management", "roadmap planning", "stakeholder management"
+  ],
+  "soft_skills": [
+    "communication", "leadership", "team collaboration", "problem solving",
+    "critical thinking", "time management", "adaptability", "mentoring",
+    "coaching", "presentation skills", "technical writing", "documentation",
+    "cross-functional collaboration", "customer-facing", "negotiation"
+  ],
+  "certifications_keywords": [
+    "aws certified", "azure certified", "google certified", "pmp",
+    "certified scrum master", "csm", "cka", "ckad", "ccp", "togaf",
+    "cissp", "cism", "ceh", "comptia", "oracle certified", "salesforce certified"
+  ]
+}
