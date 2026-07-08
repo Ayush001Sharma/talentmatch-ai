@@ -1,27 +1,58 @@
 # TalentMatch AI
 
-An AI-Powered Resume Screening & Candidate Ranking System built with FastAPI, PostgreSQL, and Sentence Transformers.
+## 1. Project Overview
+An AI-Powered Resume Screening & Candidate Ranking System built with FastAPI, React, PostgreSQL, and Sentence Transformers. It allows recruiters to upload job descriptions and candidate resumes, running AI-powered screenings to rank candidates based on skill match and semantic similarity.
 
-## Tech Stack
+## 2. Features
+- Create, update, and manage Job Descriptions.
+- Upload candidate resumes (PDF, DOCX) individually or in bulk.
+- AI-powered screenings to evaluate and rank candidate matches.
+- Detailed results displaying candidate matching scores.
+- Export candidate screening reports.
+- Modern responsive Frontend using React and TailwindCSS.
+- Fully containerized with Docker.
 
-- **API**: FastAPI + Uvicorn
-- **Database**: PostgreSQL 16 + SQLAlchemy 2.x (async)
-- **Migrations**: Alembic
-- **AI / NLP**: Sentence Transformers (`all-MiniLM-L6-v2`), spaCy (`en_core_web_sm`)
-- **Parsing**: PyMuPDF (PDF), python-docx (DOCX)
-- **Export**: Pandas + OpenPyXL
-- **Logging**: structlog
+## 3. Complete Technology Stack
+- **Backend**: FastAPI, Uvicorn, Python 3.12+
+- **Frontend**: React 18, Vite, TypeScript, TailwindCSS, React Query, React Router, React Hook Form, Framer Motion, Recharts
+- **AI/NLP**: Sentence Transformers (`all-MiniLM-L6-v2`), spaCy (`en_core_web_sm`), PyMuPDF (PDF parsing), python-docx (DOCX parsing)
+- **Database**: PostgreSQL 16, SQLAlchemy 2.x (async), asyncpg, Alembic (Migrations)
+- **Docker**: Docker Engine, Docker Compose
+- **Testing**: Pytest (Backend), Vitest & React Testing Library (Frontend)
 
-## Quick Start
+## 4. Current Project Structure
+```text
+talentmatch-ai/
+├── alembic/              # Database migrations configuration
+├── app/                  # Backend application code
+│   ├── ai/               # AI pipeline: parse → extract → embed → score
+│   ├── api/              # HTTP routers, endpoints, middleware
+│   ├── config/           # Pydantic settings
+│   ├── infrastructure/   # DB engine, file storage
+│   ├── models/           # SQLAlchemy ORM models
+│   ├── repositories/     # Data access layer
+│   ├── schemas/          # Pydantic v2 request/response schemas
+│   ├── services/         # Business logic / use-case orchestration
+│   └── utils/            # Logging, pagination helpers
+├── data/                 # Static data and resources (e.g. skills.json)
+├── docker/               # Docker configuration (Dockerfile, docker-compose.yml)
+├── frontend/             # React frontend source code
+│   ├── src/              # Frontend React components, hooks, api, etc.
+│   ├── package.json      # Frontend dependencies
+│   ├── tailwind.config.js
+│   └── vite.config.ts
+├── tests/                # Unit, integration, E2E tests for backend
+│   ├── e2e/
+│   ├── integration/
+│   └── unit/
+└── uploads/              # Resume file storage (gitignored)
+```
 
-### Prerequisites
-- Docker & Docker Compose
-- Python 3.12+ (for local development)
+## 5. Installation
 
-### Docker (Recommended)
-
+### Docker Setup (Recommended)
 ```bash
-# 1. Clone and enter the project
+# 1. Clone the project
 git clone <repo-url> talentmatch-ai && cd talentmatch-ai
 
 # 2. Create your environment file
@@ -31,12 +62,29 @@ cp .env.example .env
 # 3. Start all services
 cd docker && docker-compose up --build
 ```
+This starts:
+- PostgreSQL database (`talentmatch_db` on 5432)
+- Database migrations (`talentmatch_migrate`)
+- FastAPI Backend (`talentmatch_api` on 8000)
+- React Frontend (`talentmatch_frontend` on 5173)
 
-The API will be available at `http://localhost:8000`.  
-Interactive docs: `http://localhost:8000/docs`
+### Local Development Prerequisites
+- Python 3.12+
+- Node.js 18+
+- PostgreSQL 16
 
-### Local Development
+## 6. Environment Variables
+Copy `.env.example` to `.env` in the root directory and configure as needed:
+```env
+POSTGRES_USER=talentmatch
+POSTGRES_PASSWORD=talentmatch_secret
+POSTGRES_DB=talentmatch
+API_PORT=8000
+```
 
+## 7. Running the Application
+
+### 8. Running Backend
 ```bash
 # 1. Create virtual environment
 python -m venv .venv && source .venv/bin/activate
@@ -48,7 +96,7 @@ pip install -r requirements.txt
 python -m spacy download en_core_web_sm
 
 # 4. Set environment variables
-cp .env.example .env && source .env  # or use direnv
+cp .env.example .env && source .env
 
 # 5. Run migrations
 alembic upgrade head
@@ -57,29 +105,20 @@ alembic upgrade head
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-## Project Structure
+### 9. Running Frontend
+```bash
+# 1. Navigate to frontend directory
+cd frontend
 
-```
-talentmatch-ai/
-├── app/
-│   ├── api/          # HTTP routers and middleware
-│   ├── config/       # Pydantic settings
-│   ├── models/       # SQLAlchemy ORM models
-│   ├── schemas/      # Pydantic v2 request/response schemas
-│   ├── repositories/ # Data access layer
-│   ├── services/     # Business logic / use-case orchestration
-│   ├── ai/           # AI pipeline: parse → extract → embed → score
-│   ├── infrastructure/ # DB engine, file storage
-│   └── utils/        # Logging, pagination helpers
-├── alembic/          # Database migrations
-├── data/             # skills.json taxonomy
-├── docker/           # Dockerfile + docker-compose.yml
-├── tests/            # Unit, integration, E2E tests
-└── uploads/          # Resume file storage (gitignored)
+# 2. Install dependencies
+npm install
+
+# 3. Start development server
+npm run dev
 ```
 
-## Running Tests
-
+### 10. Running Tests
+**Backend Tests:**
 ```bash
 # Run all tests with coverage
 pytest tests/ --cov=app --cov-report=term-missing
@@ -91,17 +130,64 @@ pytest tests/unit -v
 pytest tests/integration -v
 ```
 
-## API Overview
+**Frontend Tests:**
+```bash
+cd frontend
+npm run test
+```
 
-| Resource | Endpoint |
-|---|---|
-| Jobs | `POST /api/v1/jobs` |
-| Candidates | `POST /api/v1/candidates/upload` |
-| Bulk Upload | `POST /api/v1/candidates/upload/bulk` |
-| Screenings | `POST /api/v1/screenings` |
-| Results | `GET /api/v1/screenings/{id}/results` |
-| Export CSV | `GET /api/v1/screenings/{id}/export/csv` |
-| Export Excel | `GET /api/v1/screenings/{id}/export/excel` |
-| Health | `GET /health` |
+## 11. API Documentation
+The API documentation is automatically generated by FastAPI. When the backend is running locally, access it at:
+- **Swagger UI**: `http://localhost:8000/docs`
+- **ReDoc**: `http://localhost:8000/redoc`
 
-Full API documentation available at `/docs` (Swagger UI) or `/redoc`.
+## 12. API Endpoint Summary
+Base URL: `/api/v1`
+
+| Resource | Method | Endpoint | Description |
+|---|---|---|---|
+| **Jobs** | `POST` | `/jobs` | Create a new job description |
+| | `GET` | `/jobs` | List all jobs |
+| | `GET` | `/jobs/{job_id}` | Get job details |
+| | `PATCH` | `/jobs/{job_id}` | Update job details |
+| | `DELETE` | `/jobs/{job_id}` | Delete a job |
+| **Candidates** | `POST` | `/candidates/upload` | Upload a single candidate resume |
+| | `POST` | `/candidates/bulk-upload` | Bulk upload candidate resumes |
+| | `GET` | `/candidates` | List candidates |
+| | `GET` | `/candidates/{candidate_id}` | Get candidate details |
+| **Screenings** | `POST` | `/screenings` | Run a new screening |
+| | `GET` | `/screenings` | List screenings |
+| | `GET` | `/screenings/{screening_id}`| Get screening details |
+| **Results** | `GET` | `/results` | Get screening results/rankings |
+| **Exports** | `GET` | `/exports` | Export data (e.g. CSV, Excel) |
+| **System** | `GET` | `/health` | Liveness probe (at root) |
+| | `GET` | `/health/ready` | Readiness probe (at root) |
+
+## 13. AI Pipeline Overview
+The AI Pipeline processes uploaded resumes (PDF, DOCX) and matches them to job descriptions in four stages:
+1. **Parsing**: PyMuPDF and python-docx extract raw text from candidate resumes.
+2. **Extraction**: spaCy extracts named entities, skills, and important keywords.
+3. **Embedding**: Sentence Transformers (`all-MiniLM-L6-v2`) generate dense vector representations of the text.
+4. **Scoring**: Cosine similarity is computed between candidate embeddings and job description embeddings to rank candidates based on semantic match.
+
+## 14. Database & Migrations
+The project uses PostgreSQL with SQLAlchemy (async) as the ORM. Alembic manages database schema changes. To apply the latest migrations locally, run:
+```bash
+alembic upgrade head
+```
+
+## 15. Docker Architecture
+The `docker-compose.yml` configures an isolated environment with the following services:
+- `db`: PostgreSQL 16 container.
+- `migrate`: Runs Alembic migrations (`alembic upgrade head`) and gracefully exits.
+- `api`: The FastAPI application, which waits for the `db` and `migrate` services to be ready before starting.
+- `frontend`: The React application configured to communicate with the `api` service over HTTP.
+
+## 16. Future Improvements
+- Add authentication and authorization.
+- Integrate Celery and Redis for asynchronous resume processing.
+- Add advanced analytics and reporting dashboards.
+- Expand candidate parsing capabilities to support more formats and improve accuracy.
+
+## 17. License
+This project is licensed under the MIT License.
